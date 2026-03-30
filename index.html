@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Divyanshu 🎂❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #ffffff;
+  --bg2: #fff5f5;
+  --accent: #e63946;
+  --accent2: #c1121f;
+  --rose: #ff8fa3;
+  --text: #1a1a2a;
+  --muted: #6b7280;
+  --border: rgba(230,57,70,0.15);
+  --glow: 0 8px 40px rgba(230,57,70,0.18);
+  --soft: 0 4px 20px rgba(230,57,70,0.1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y mandatory}
+body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;overflow-x:hidden;cursor:none}
+
+/* CURSOR */
+#cursor{width:12px;height:12px;background:var(--accent);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;mix-blend-mode:multiply;transition:transform 0.1s}
+#cursor-ring{width:34px;height:34px;border:2px solid rgba(230,57,70,0.4);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transition:transform 0.15s ease}
+
+/* ROSE PETALS */
+.petal{position:fixed;pointer-events:none;z-index:0;opacity:0;animation:petalFall linear infinite;font-size:14px;user-select:none}
+@keyframes petalFall{0%{transform:translateY(-30px) rotate(0deg) translateX(0);opacity:0}10%{opacity:0.6}85%{opacity:0.4}100%{transform:translateY(110vh) rotate(720deg) translateX(50px);opacity:0}}
+
+/* SLIDES */
+.slide{min-height:100vh;display:flex;align-items:center;justify-content:center;scroll-snap-align:start;position:relative;overflow:hidden;padding:40px 20px}
+.slide>*{position:relative;z-index:2}
+.split-slide{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;scroll-snap-align:start;position:relative;overflow:hidden;padding:0}
+.split-slide>*{position:relative;z-index:2}
+
+/* BACKGROUNDS */
+.rose-bg{position:absolute;inset:0;background:radial-gradient(circle at 20% 80%,rgba(230,57,70,0.04),transparent 50%),radial-gradient(circle at 80% 20%,rgba(230,57,70,0.04),transparent 50%);pointer-events:none;z-index:1}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(230,57,70,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(230,57,70,0.035) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:1}
+
+/* NAV DOTS */
+#nav-dots{position:fixed;right:20px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:1000}
+.dot{width:8px;height:8px;border-radius:50%;background:rgba(230,57,70,0.2);border:1px solid rgba(230,57,70,0.3);cursor:pointer;transition:all 0.3s}
+.dot.active{background:var(--accent);transform:scale(1.5);box-shadow:0 0 8px rgba(230,57,70,0.6)}
+
+/* SURPRISE BUTTON */
+#surprise-btn{position:fixed;bottom:28px;right:28px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;border:none;width:66px;height:66px;border-radius:50%;font-size:22px;cursor:pointer;z-index:1000;box-shadow:0 4px 20px rgba(230,57,70,0.5);animation:sbPulse 2.2s infinite;transition:transform 0.2s;display:flex;align-items:center;justify-content:center}
+#surprise-btn:hover{transform:scale(1.12)}
+@keyframes sbPulse{0%,100%{box-shadow:0 4px 20px rgba(230,57,70,0.4),0 0 0 0 rgba(230,57,70,0.35)}50%{box-shadow:0 4px 20px rgba(230,57,70,0.5),0 0 0 14px rgba(230,57,70,0)}}
+#surprise-label{position:fixed;bottom:22px;right:100px;background:white;color:var(--accent);font-size:12px;padding:5px 14px;border-radius:20px;border:1px solid var(--border);box-shadow:var(--soft);z-index:1000;white-space:nowrap;animation:sbPulse 2.2s infinite}
+
+/* SURPRISE OVERLAY */
+#surprise-overlay{position:fixed;inset:0;background:rgba(15,0,5,0.96);z-index:9990;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.5s}
+#surprise-overlay.open{opacity:1;pointer-events:all}
+.surprise-inner{text-align:center;max-width:580px;padding:40px 24px;transform:scale(0.85);transition:transform 0.5s cubic-bezier(0.34,1.56,0.64,1);position:relative;z-index:2}
+#surprise-overlay.open .surprise-inner{transform:scale(1)}
+.surprise-close{position:fixed;top:24px;right:32px;background:none;border:none;color:rgba(255,255,255,0.4);font-size:36px;cursor:pointer;line-height:1;transition:color 0.2s;z-index:3}
+.surprise-close:hover{color:white}
+.s-hearts{display:flex;justify-content:center;gap:8px;margin-bottom:24px}
+.s-heart{font-size:32px;animation:sHeartbeat 1.2s infinite ease-in-out}
+.s-heart:nth-child(2){animation-delay:0.15s}.s-heart:nth-child(3){animation-delay:0.3s}
+@keyframes sHeartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+.surprise-title{font-family:'Playfair Display',serif;font-size:clamp(28px,5vw,52px);color:white;font-style:italic;margin-bottom:20px;line-height:1.2}
+.surprise-title .s-name{color:var(--rose)}
+.surprise-text{font-family:'Playfair Display',serif;font-size:15px;line-height:1.9;color:rgba(255,255,255,0.82);font-style:italic;margin-bottom:28px}
+.surprise-text .s-hl{color:var(--rose);font-style:normal;font-weight:700}
+.surprise-names{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:32px}
+.surprise-name{background:rgba(230,57,70,0.18);border:1px solid rgba(230,57,70,0.4);color:var(--rose);padding:6px 18px;border-radius:20px;font-size:12px;animation:floatY 2s ease-in-out infinite}
+.surprise-name:nth-child(2){animation-delay:0.2s}.surprise-name:nth-child(3){animation-delay:0.4s}.surprise-name:nth-child(4){animation-delay:0.6s}.surprise-name:nth-child(5){animation-delay:0.8s}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.s-btn{background:linear-gradient(135deg,var(--accent),#ff6b6b);color:white;border:none;padding:14px 32px;border-radius:50px;font-size:13px;cursor:pointer;transition:all 0.3s;box-shadow:0 4px 20px rgba(230,57,70,0.4)}
+.s-btn:hover{transform:scale(1.05);box-shadow:0 8px 32px rgba(230,57,70,0.6)}
+.fly-heart{position:fixed;animation:flyHeartUp linear forwards;pointer-events:none;z-index:9991;font-size:20px}
+@keyframes flyHeartUp{0%{transform:translateY(0) scale(1) rotate(0deg);opacity:0.8}100%{transform:translateY(-100vh) scale(0.5) rotate(360deg);opacity:0}}
+
+/* MUSIC PLAYER */
+#music-player{position:fixed;bottom:28px;left:24px;background:rgba(255,255,255,0.95);border:1px solid var(--border);border-radius:16px;padding:12px 16px;display:flex;align-items:center;gap:12px;z-index:1000;backdrop-filter:blur(20px);box-shadow:var(--glow);min-width:220px}
+.music-icon{width:36px;height:36px;background:var(--accent);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;animation:pulse-icon 2s infinite}
+@keyframes pulse-icon{0%,100%{box-shadow:0 0 0 0 rgba(230,57,70,0.4)}50%{box-shadow:0 0 0 8px rgba(230,57,70,0)}}
+.music-info{flex:1;min-width:0}
+.music-title{font-size:12px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.music-sub{font-size:10px;color:var(--muted);margin-top:2px}
+.music-bars{display:flex;align-items:flex-end;gap:2px;height:16px}
+.bar{width:3px;background:var(--accent);border-radius:2px;animation:equalizer 0.8s infinite}
+.bar:nth-child(2){animation-delay:0.1s}.bar:nth-child(3){animation-delay:0.2s}.bar:nth-child(4){animation-delay:0.15s}
+@keyframes equalizer{0%,100%{height:4px}50%{height:16px}}
+
+/* SLIDE 1: HERO */
+#slide-1{background:#fff0f0}
+.hero-photo-col{position:relative;overflow:hidden;min-height:100vh}
+.hero-photo-col img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform 8s ease}
+.hero-photo-col:hover img{transform:scale(1.04)}
+.hero-photo-col::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,transparent 60%,#fff0f0 100%)}
+.hero-text-col{display:flex;flex-direction:column;justify-content:center;padding:60px 48px;background:#fff0f0}
+.hero-tag{font-size:13px;color:var(--accent);margin-bottom:24px;display:inline-block}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(22px,3vw,32px);font-style:italic;color:var(--muted);margin-bottom:4px}
+.hero-name{font-family:'Playfair Display',serif;font-size:clamp(40px,5.5vw,80px);font-weight:700;font-style:italic;background:linear-gradient(135deg,var(--accent) 0%,#ff6b6b 50%,var(--accent2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.05;margin-bottom:28px;animation:shimmer 4s linear infinite;background-size:200% auto}
+@keyframes shimmer{to{background-position:200% center}}
+.petnames-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.petname-chip{font-size:12px;color:var(--accent);background:rgba(230,57,70,0.06);border:1px solid rgba(230,57,70,0.2);padding:5px 14px;border-radius:20px;transition:all 0.3s}
+.petname-chip:hover{background:rgba(230,57,70,0.12);transform:translateY(-2px)}
+.hero-sub{font-size:15px;color:var(--muted);font-style:italic;line-height:1.6}
+
+/* SHARED TEXT */
+.section-tag{font-size:12px;color:var(--accent);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:14px;display:block;font-weight:500}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(26px,4vw,46px);margin-bottom:16px;color:var(--text);line-height:1.2}
+.section-title em{color:var(--accent);font-style:italic}
+.section-body{font-size:15px;line-height:1.85;color:var(--muted);max-width:460px}
+.section-body strong,.section-body .hl{color:var(--accent);font-weight:600}
+
+/* PHOTO SIDES */
+.photo-side{position:relative;overflow:hidden;min-height:100vh;background:#fff0f0}
+.photo-side img{width:100%;height:100%;object-fit:cover;transition:transform 7s ease}
+.photo-side:hover img{transform:scale(1.04)}
+.photo-fade-r{position:absolute;inset:0;background:linear-gradient(to right,transparent 55%,var(--bg2) 100%)}
+.photo-fade-l{position:absolute;inset:0;background:linear-gradient(to left,transparent 55%,var(--bg2) 100%)}
+.text-side{display:flex;flex-direction:column;justify-content:center;padding:60px 48px;background:var(--bg2)}
+
+/* SLIDE 2: FIRST DATE */
+#slide-2{background:#fff8f8}
+.date-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(230,57,70,0.08);border:1px solid var(--border);border-radius:20px;padding:6px 16px;font-size:12px;color:var(--accent);margin-bottom:20px}
+
+/* SLIDE 3: NUMBERS */
+#slide-3{background:white}
+.counter-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;width:100%;margin:20px 0 0 0}
+.counter-card{background:white;border:1px solid var(--border);border-radius:16px;padding:20px 14px;position:relative;overflow:hidden;transition:transform 0.3s,box-shadow 0.3s;box-shadow:0 2px 12px rgba(230,57,70,0.05)}
+.counter-card:hover{transform:translateY(-5px);box-shadow:var(--glow)}
+.counter-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+.counter-num{font-family:'Playfair Display',serif;font-size:34px;font-weight:700;color:var(--accent);line-height:1}
+.counter-label{font-size:11px;color:var(--muted);margin-top:6px;letter-spacing:0.06em;text-transform:uppercase}
+.counter-icon{font-size:18px;margin-bottom:8px}
+
+
+/* SLIDE 5: SMILE */
+#slide-5{background:white}
+
+/* SLIDE 6: DREAMS */
+#slide-6{background:#fff8f8}
+.dream-items{margin-top:24px;display:flex;flex-direction:column;gap:12px}
+.dream-item{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:12px;background:white;border:1px solid var(--border);transition:all 0.3s}
+.dream-item:hover{box-shadow:var(--soft);transform:translateX(6px)}
+.dream-icon{font-size:22px;flex-shrink:0;padding-top:2px}
+.dream-text{font-size:14px;line-height:1.6;color:var(--text)}
+.dream-text strong{color:var(--accent)}
+
+/* SLIDE 7: GALLERY */
+#slide-7{background:white;flex-direction:column;padding:80px 20px}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:min(960px,95vw);margin-top:32px}
+.gallery-card{background:#fff0f0;border:1px solid var(--border);border-radius:14px;overflow:hidden;aspect-ratio:1;position:relative;cursor:pointer;transition:all 0.3s}
+.gallery-card:hover{transform:scale(1.03);box-shadow:var(--glow);border-color:rgba(230,57,70,0.4)}
+.gallery-card:nth-child(1){grid-column:span 2;aspect-ratio:2/1}
+.gallery-card:nth-child(5){grid-column:span 2;aspect-ratio:2/1}
+.gallery-card img{width:100%;height:100%;object-fit:cover;transition:transform 5s ease;display:block}
+.gallery-card:hover img{transform:scale(1.06)}
+.gallery-card-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(230,57,70,0.8),transparent);opacity:0;transition:opacity 0.3s;display:flex;align-items:flex-end;padding:16px}
+.gallery-card:hover .gallery-card-overlay{opacity:1}
+.gallery-card-caption{font-size:12px;font-weight:600;color:white}
+.gallery-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,rgba(230,57,70,0.04),rgba(230,57,70,0.02))}
+.gallery-placeholder .ph-icon{font-size:30px;opacity:0.3}
+.gallery-placeholder .ph-label{font-size:11px;color:var(--muted);text-align:center;padding:0 12px;line-height:1.6}
+.photo-upload-input{display:none}
+
+/* SLIDE 8: LOVE LETTER */
+#slide-8{background:#fff8f8;flex-direction:column;align-items:center;padding:80px 20px}
+.letter-card{width:min(680px,95vw);background:white;border:1px solid var(--border);border-radius:20px;padding:48px;position:relative;margin-top:40px;box-shadow:var(--glow)}
+.letter-card::before{content:'"';position:absolute;top:16px;left:28px;font-family:'Playfair Display',serif;font-size:120px;color:rgba(230,57,70,0.06);line-height:1}
+.letter-deco{position:absolute;top:-20px;right:28px;font-size:36px;animation:heartbeat 1.5s infinite}
+.letter-text{font-family:'Playfair Display',serif;font-size:16px;line-height:1.9;color:var(--text);font-style:italic;position:relative;z-index:1}
+.letter-text .hl{color:var(--accent);font-style:normal;font-weight:700}
+.letter-sign{margin-top:28px;text-align:right;font-family:'Playfair Display',serif;font-style:italic;font-size:18px;color:var(--accent)}
+
+/* SLIDE 9: PROMISES */
+#slide-9{background:white;flex-direction:column;padding:80px 20px}
+.promise-list{width:min(640px,95vw);margin-top:40px}
+.promise-item{display:flex;align-items:flex-start;gap:16px;padding:18px;border-radius:12px;margin-bottom:8px;transition:all 0.3s}
+.promise-item:hover{background:#fff5f5}
+.promise-check{width:28px;height:28px;border-radius:8px;background:rgba(230,57,70,0.08);border:1px solid rgba(230,57,70,0.25);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;transition:all 0.3s}
+.promise-item:hover .promise-check{background:var(--accent);border-color:var(--accent)}
+.promise-text{font-size:15px;line-height:1.6;padding-top:2px}
+.promise-text strong{color:var(--accent)}
+
+/* SLIDE 10: ACHIEVEMENTS */
+#slide-10{background:#fff8f8;flex-direction:column;padding:80px 20px}
+.achievements-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;width:min(900px,95vw);margin-top:40px}
+.achievement-card{background:white;border:1px solid var(--border);border-radius:14px;padding:24px;text-align:center;transition:all 0.3s;position:relative;overflow:hidden;box-shadow:0 2px 10px rgba(230,57,70,0.04)}
+.achievement-card:hover{transform:translateY(-4px);box-shadow:var(--glow)}
+.achievement-card.unlocked{border-color:rgba(230,57,70,0.25)}
+.achievement-card.unlocked::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+.ach-icon{font-size:36px;margin-bottom:12px}
+.ach-name{font-size:13px;font-weight:600;margin-bottom:6px}
+.ach-desc{font-size:11px;color:var(--muted);line-height:1.6}
+.ach-badge{display:inline-block;background:rgba(230,57,70,0.08);border:1px solid rgba(230,57,70,0.2);color:var(--accent);font-size:9px;letter-spacing:0.1em;padding:3px 8px;border-radius:10px;margin-top:10px}
+.ach-locked{filter:grayscale(1);opacity:0.4}
+.lock-icon{position:absolute;top:12px;right:12px;font-size:14px;opacity:0.4}
+
+/* SLIDE 11: BIRTHDAY FINALE */
+#slide-11{background:white;flex-direction:column;align-items:center;text-align:center;padding:40px 20px}
+.bday-photo-frame{width:min(280px,80vw);height:min(280px,80vw);border-radius:50%;overflow:hidden;border:5px solid var(--accent);box-shadow:0 0 0 12px rgba(230,57,70,0.1),var(--glow);margin-bottom:28px;animation:photoPulse 3s infinite ease-in-out;flex-shrink:0}
+@keyframes photoPulse{0%,100%{box-shadow:0 0 0 12px rgba(230,57,70,0.1),var(--glow)}50%{box-shadow:0 0 0 20px rgba(230,57,70,0.05),0 8px 60px rgba(230,57,70,0.25)}}
+.bday-photo-frame img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.birthday-wish{font-family:'Playfair Display',serif;font-size:clamp(30px,5.5vw,60px);font-style:italic;background:linear-gradient(135deg,var(--accent),#ff6b6b,var(--accent));background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 3s linear infinite;margin:0 0 16px}
+.final-btn{display:inline-flex;align-items:center;gap:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;border:none;padding:16px 36px;border-radius:50px;font-size:14px;cursor:pointer;margin-top:24px;transition:all 0.3s;box-shadow:0 8px 30px rgba(230,57,70,0.4)}
+.final-btn:hover{transform:scale(1.05);box-shadow:0 12px 40px rgba(230,57,70,0.6)}
+
+/* CONFETTI */
+.confetti-piece{position:fixed;top:-10px;pointer-events:none;z-index:9001;animation:confettiFall linear forwards}
+@keyframes confettiFall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+
+/* SCROLL ANIMATIONS */
+.fade-up{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.fade-left{opacity:0;transform:translateX(-28px);transition:opacity 0.75s ease,transform 0.75s ease}
+.fade-left.visible{opacity:1;transform:translateX(0)}
+.fade-right{opacity:0;transform:translateX(28px);transition:opacity 0.75s ease,transform 0.75s ease}
+.fade-right.visible{opacity:1;transform:translateX(0)}
+
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:#fff5f5}
+::-webkit-scrollbar-thumb{background:rgba(230,57,70,0.3);border-radius:2px}
+
+@media(max-width:768px){
+  #slide-1,#slide-2,#slide-3,#slide-5,#slide-6{grid-template-columns:1fr!important;display:flex!important;flex-direction:column}
+  .hero-photo-col,.photo-side{min-height:50vh;order:-1}
+  .hero-photo-col::after{background:linear-gradient(to bottom,transparent 70%,#fff0f0 100%)}
+  .photo-fade-r,.photo-fade-l{background:linear-gradient(to bottom,transparent 70%,var(--bg2) 100%)}
+  .hero-text-col,.text-side{padding:32px 24px}
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .gallery-card:nth-child(1),.gallery-card:nth-child(5){grid-column:span 2}
+  .letter-card{padding:28px}
+  #surprise-label{display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- Nav Dots -->
+<div id="nav-dots">
+  <div class="dot active" onclick="scrollToSlide(1)"></div>
+  <div class="dot" onclick="scrollToSlide(2)"></div>
+  <div class="dot" onclick="scrollToSlide(3)"></div>
+  <div class="dot" onclick="scrollToSlide(5)"></div>
+  <div class="dot" onclick="scrollToSlide(6)"></div>
+  <div class="dot" onclick="scrollToSlide(7)"></div>
+  <div class="dot" onclick="scrollToSlide(8)"></div>
+  <div class="dot" onclick="scrollToSlide(9)"></div>
+  <div class="dot" onclick="scrollToSlide(10)"></div>
+  <div class="dot" onclick="scrollToSlide(11)"></div>
+</div>
+
+<!-- Music Player -->
+<div id="music-player" title="Click to play/pause">
+  <div class="music-icon">🎵</div>
+  <div class="music-info">
+    <div class="music-title">I Wanna Be Yours — Arctic Monkeys</div>
+    <div class="music-sub">Divu's Playlist ♪</div>
+  </div>
+  <div class="music-bars">
+    <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+  </div>
+</div>
+
+<!-- Surprise Button -->
+<div id="surprise-label">💌 A Surprise for Ashu!</div>
+<button id="surprise-btn" onclick="openSurprise()">💌</button>
+
+<!-- Surprise Overlay -->
+<div id="surprise-overlay">
+  <button class="surprise-close" onclick="closeSurprise()">×</button>
+  <div class="surprise-inner">
+    <div class="s-hearts">
+      <span class="s-heart">❤️</span>
+      <span class="s-heart">🌹</span>
+      <span class="s-heart">❤️</span>
+    </div>
+    <h2 class="surprise-title">Hey, <span class="s-name">Ashu</span>…<br>This one's just for you.</h2>
+    <p class="surprise-text">
+      I want you to know something, <span class="s-hl">Bubu</span> — on every ordinary Tuesday, every hard Monday, every quiet Sunday —
+      I think about how lucky I am that <span class="s-hl">you exist</span>.<br><br>
+      Not just in my life. In the world. <span class="s-hl">You, Divyanshu</span>, are genuinely one of the best things that has ever happened to me.<br><br>
+      I am <span class="s-hl">so wildly proud of you</span>, Divu. Every. Single. Day.<br>
+      Go be everything you were always meant to be. I'll be right here, cheering the loudest. 🌹
+    </p>
+    <div class="surprise-names">
+      <span class="surprise-name">Ashu 🌙</span>
+      <span class="surprise-name">Bubu 🐻</span>
+      <span class="surprise-name">Divu ✨</span>
+      <span class="surprise-name">Motu 🍕</span>
+      <span class="surprise-name">Cutu 🥺</span>
+    </div>
+    <button class="s-btn" onclick="launchSurpriseHearts()">🎊 &nbsp; Celebrate Bubu!</button>
+  </div>
+</div>
+
+<!-- SLIDE 1: HERO PHOTO -->
+<div class="split-slide" id="slide-1">
+  <div class="hero-photo-col fade-left">
+    <img src="images/hero.jpg" alt="Us" onerror="this.parentNode.style.background='linear-gradient(135deg,#fff0f0,#ffe0e0)'">
+  </div>
+  <div class="hero-text-col">
+    <div class="hero-tag fade-up">🎉 Happy Birthday!</div>
+    <p class="hero-title fade-up">Happy Birthday,</p>
+    <h1 class="hero-name fade-up">Divyanshu</h1>
+    <div class="petnames-row fade-up">
+      <span class="petname-chip">Ashu 🌙</span>
+      <span class="petname-chip">Bubu 🐻</span>
+      <span class="petname-chip">Divu ✨</span>
+      <span class="petname-chip">Motu 🍕</span>
+      <span class="petname-chip">Cutu 🥺</span>
+    </div>
+    <p class="hero-sub fade-up">You are my everything, Ashu — today and always ❤️</p>
+  </div>
+</div>
+
+<!-- SLIDE 2: FIRST DATE -->
+<div class="split-slide" id="slide-2">
+  <div class="photo-side fade-left">
+    <img src="images/first_date.jpg" alt="Our First Date" onerror="this.parentNode.style.background='linear-gradient(135deg,#fff0f0,#ffe8e8)'">
+    <div class="photo-fade-r"></div>
+  </div>
+  <div class="text-side">
+    <span class="section-tag fade-up">📍 Nov 3, 2023</span>
+    <h2 class="section-title fade-up">Our <em>First Date</em> ❤️</h2>
+    <div class="date-tag fade-up">💍 &nbsp; 03 November 2023 &nbsp;•&nbsp; He Asked. I Said Yes.</div>
+    <p class="section-body fade-up">
+      November 3rd, 2023 — <strong>the day everything started</strong>. The day you walked up to me with that nervous energy you try to hide behind your glasses, and asked me something that changed everything.<br><br>
+      I didn't hesitate for even a second, <strong>Ashu</strong>. Because it was always going to be you.<br><br>
+      <span class="hl">This is where our story began</span> — and I would choose this day, this table, this moment with you, a thousand times over.
+    </p>
+  </div>
+</div>
+
+<!-- SLIDE 3: NUMBERS + PHOTO -->
+<div class="split-slide" id="slide-3">
+  <div class="photo-side fade-left">
+    <img src="images/birthday.jpg" alt="Divu & Me" onerror="this.parentNode.style.background='linear-gradient(135deg,#fff0f0,#ffe0e0)'">
+    <div class="photo-fade-r"></div>
+  </div>
+  <div class="text-side fade-right" style="background:white">
+    <span class="section-tag fade-up">💛 Divu & Me</span>
+    <h2 class="section-title fade-up">Divu & Me, <em>In Numbers</em></h2>
+    <div class="counter-grid">
+      <div class="counter-card fade-up"><div class="counter-icon">📅</div><div class="counter-num" data-target="879" id="c1">0</div><div class="counter-label">Days Together</div></div>
+      <div class="counter-card fade-up"><div class="counter-icon">💍</div><div class="counter-num" style="font-size:24px">03 Nov<br>2023</div><div class="counter-label">He Proposed</div></div>
+      <div class="counter-card fade-up"><div class="counter-icon">🎂</div><div class="counter-num" data-target="24" id="c3">0</div><div class="counter-label">Years Old & Perfect</div></div>
+      <div class="counter-card fade-up"><div class="counter-icon">🏷️</div><div class="counter-num" data-target="5" id="c4">0</div><div class="counter-label">Pet Names for Bubu</div></div>
+      <div class="counter-card fade-up"><div class="counter-icon">💌</div><div class="counter-num" data-target="1000" id="c5">0</div><div class="counter-label">+ Messages</div></div>
+      <div class="counter-card fade-up"><div class="counter-icon">🏆</div><div class="counter-num">∞</div><div class="counter-label">Times I'm Proud of You</div></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- SLIDE 5: MAKING YOU SMILE -->
+<div class="split-slide" id="slide-5">
+  <div class="text-side" style="background:white">
+    <span class="section-tag fade-up">😊 My Favourite Thing</span>
+    <h2 class="section-title fade-up">Making You <em>Smile</em> is My Favourite Thing</h2>
+    <p class="section-body fade-up">
+      <span class="hl">This.</span> This right here — <strong>your laugh, Bubu</strong>. The one where you throw your head back, the one where your eyes crinkle. This is literally my favourite thing in the entire world.<br><br>
+      I could do absolutely anything all day, and if at the end of it I made you smile once — it was a <strong>good day</strong>.<br><br>
+      That laugh? That happiness? <span class="hl">That's mine.</span> I take full credit. And I will spend the rest of forever trying to earn that laugh, Cutu.<br><br>
+      Never let anyone tell you you're too much. That smile is everything. 🌹
+    </p>
+  </div>
+  <div class="photo-side fade-right">
+    <img src="images/making_smile.jpg" alt="Making You Smile" onerror="this.parentNode.style.background='linear-gradient(135deg,#fff0f0,#ffe0e0)'">
+    <div class="photo-fade-l"></div>
+  </div>
+</div>
+
+<!-- SLIDE 6: ZERO TO DREAMS -->
+<div class="split-slide" id="slide-6">
+  <div class="photo-side fade-left">
+    <img src="images/dreams.jpg" alt="From Zero to Dreams" onerror="this.parentNode.style.background='linear-gradient(135deg,#fff8f0,#ffe8e8)'">
+    <div class="photo-fade-r"></div>
+  </div>
+  <div class="text-side fade-right">
+    <span class="section-tag">🌅 From Zero to Everything</span>
+    <h2 class="section-title">From Zero to <em>Everything We Dreamt Of</em></h2>
+    <div class="dream-items">
+      <div class="dream-item fade-up">
+        <div class="dream-icon">🌱</div>
+        <div class="dream-text">We started from <strong>zero</strong> — just two people, a spark, and a whole lot of faith in what this could become.</div>
+      </div>
+      <div class="dream-item fade-up">
+        <div class="dream-icon">🚀</div>
+        <div class="dream-text">And now look at you, <strong>Ashu</strong> — chasing your dream every single day. I get to watch that up close. That's my privilege.</div>
+      </div>
+      <div class="dream-item fade-up">
+        <div class="dream-icon">🌅</div>
+        <div class="dream-text"><strong>Seeing you achieve your dream</strong> makes me the happiest person alive. Not sometimes — always. Every milestone, every win.</div>
+      </div>
+      <div class="dream-item fade-up">
+        <div class="dream-icon">❤️</div>
+        <div class="dream-text">From zero to <strong>everything we dreamt of</strong> — Divu, we're doing it. And we're doing it together. That's the whole point.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 7: GALLERY -->
+<div class="slide" id="slide-7">
+  <div class="grid-bg"></div>
+  <div style="width:100%;display:flex;flex-direction:column;align-items:center;text-align:center">
+    <span class="section-tag fade-up">📸 Our Memories</span>
+    <h2 class="section-title fade-up">Our <em>Gallery</em></h2>
+    <p style="color:var(--muted);font-size:13px" class="fade-up">All our photos in one place, Bubu ❤️</p>
+    <div class="gallery-grid">
+      <div class="gallery-card fade-up" onclick="triggerUpload(this)">
+        <input type="file" class="photo-upload-input" accept="image/*" onchange="loadPhoto(this)">
+        <img src="images/hero.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'">
+        <div class="gallery-placeholder">
+          <div class="ph-icon">📷</div>
+          <div class="ph-label">Our favourite photo<br><span style="color:var(--accent)">Click to replace</span></div>
+        </div>
+        <div class="gallery-card-overlay"><span class="gallery-card-caption">Ashu & Me 💕</span></div>
+      </div>
+      <div class="gallery-card fade-up" onclick="triggerUpload(this)">
+        <input type="file" class="photo-upload-input" accept="image/*" onchange="loadPhoto(this)">
+        <img src="images/first_date.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'">
+        <div class="gallery-placeholder">
+          <div class="ph-icon">💍</div>
+          <div class="ph-label">03 Nov 2023<br><span style="color:var(--accent)">Our beginning</span></div>
+        </div>
+        <div class="gallery-card-overlay"><span class="gallery-card-caption">03 Nov 2023 💍</span></div>
+      </div>
+      <div class="gallery-card fade-up" onclick="triggerUpload(this)">
+        <input type="file" class="photo-upload-input" accept="image/*" onchange="loadPhoto(this)">
+        <img src="images/making_smile.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'">
+        <div class="gallery-placeholder">
+          <div class="ph-icon">😂</div>
+          <div class="ph-label">That laugh 😂<br><span style="color:var(--accent)">My favourite thing</span></div>
+        </div>
+        <div class="gallery-card-overlay"><span class="gallery-card-caption">That Laugh 😂</span></div>
+      </div>
+      <div class="gallery-card fade-up" onclick="triggerUpload(this)">
+        <input type="file" class="photo-upload-input" accept="image/*" onchange="loadPhoto(this)">
+        <img src="images/dreams.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'">
+        <div class="gallery-placeholder">
+          <div class="ph-icon">🌅</div>
+          <div class="ph-label">Our dream moments<br><span style="color:var(--accent)">Together</span></div>
+        </div>
+        <div class="gallery-card-overlay"><span class="gallery-card-caption">Dreaming Together 🌅</span></div>
+      </div>
+      <div class="gallery-card fade-up" onclick="triggerUpload(this)">
+        <input type="file" class="photo-upload-input" accept="image/*" onchange="loadPhoto(this)">
+        <img src="images/divu.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'">
+        <div class="gallery-placeholder">
+          <div class="ph-icon">🥰</div>
+          <div class="ph-label">My cute Divu<br><span style="color:var(--accent)">The one I adore</span></div>
+        </div>
+        <div class="gallery-card-overlay"><span class="gallery-card-caption">My Cutu Divu 🥰</span></div>
+      </div>
+      <div class="gallery-card fade-up" onclick="triggerUpload(this)">
+        <input type="file" class="photo-upload-input" accept="image/*" onchange="loadPhoto(this)">
+        <div class="gallery-placeholder">
+          <div class="ph-icon">➕</div>
+          <div class="ph-label">Add more photos<br><span style="color:var(--accent)">Click to add</span></div>
+        </div>
+        <div class="gallery-card-overlay"><span class="gallery-card-caption">More Memories ❤️</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 8: LOVE LETTER -->
+<div class="slide" id="slide-8">
+  <div class="rose-bg"></div>
+  <div style="display:flex;flex-direction:column;align-items:center;width:100%;text-align:center">
+    <span class="section-tag fade-up">💌 A Letter for Divu</span>
+    <h2 class="section-title fade-up">A Letter <em>for Divu</em></h2>
+    <div class="letter-card fade-up">
+      <div class="letter-deco">❤️</div>
+      <p class="letter-text">
+        Happy Birthday, <span class="hl">Ashu</span>. 🎂<br><br>
+        You are 24 today. And I need you to know what 24 looks like to me, Bubu — it looks like the person who proposed to me on November 3rd, 2023 with so much sincerity that I said yes before you finished the sentence. It looks like <span class="hl">someone chasing their dream with everything they have</span>. It looks like the person whose laugh is my favourite sound in the world.<br><br>
+        <span class="hl">I am so proud of you, Divu.</span> Not on your big days only. Every ordinary Tuesday. Every hard morning. Every day you show up and keep going — I look at you and I think: that's my person. That's Motu. And I am so lucky.<br><br>
+        Seeing you achieve your dream, watching you grow into who you're becoming — <span class="hl">that is my favourite thing to witness</span>. Even more than making you smile. Even more than the late nights. Just watching you, Cutu — building something real — I fall in love with you in a completely new way every time.<br><br>
+        <span class="hl">I want to see you winning, Ashu. Every single day.</span> And I promise — I will be right there for every single one of them.<br><br>
+        Happy birthday, my love. Go be everything. 🥂
+      </p>
+      <div class="letter-sign">— Yours always, so proud of you ❤️</div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 9: PROMISES -->
+<div class="slide" id="slide-9">
+  <div class="grid-bg"></div>
+  <div style="width:100%;display:flex;flex-direction:column;align-items:center;text-align:center">
+    <span class="section-tag fade-up">🤝 My Promises to You</span>
+    <h2 class="section-title fade-up">What I <em>Promise You,</em> Bubu</h2>
+    <div class="promise-list">
+      <div class="promise-item fade-up"><div class="promise-check">🏆</div><div class="promise-text">I will always be <strong>your loudest cheerleader</strong> — for every dream, every pitch, every late night, Divu. Always.</div></div>
+      <div class="promise-item fade-up"><div class="promise-check">🌟</div><div class="promise-text">I promise to <strong>never stop telling you how proud I am</strong> of you — on good days, hard days, every day, Ashu.</div></div>
+      <div class="promise-item fade-up"><div class="promise-check">😂</div><div class="promise-text">I promise to always, <strong>always</strong> try to make you smile — because honestly, <strong>making Motu smile is my favourite thing</strong> in the world.</div></div>
+      <div class="promise-item fade-up"><div class="promise-check">🚀</div><div class="promise-text">I will <strong>keep watching you win, Bubu</strong> — and I will celebrate every single win like it's the biggest one yet.</div></div>
+      <div class="promise-item fade-up"><div class="promise-check">💍</div><div class="promise-text">I promise to <strong>keep choosing you, Cutu</strong> — just like I chose you on November 3rd, 2023. Every single day.</div></div>
+      <div class="promise-item fade-up"><div class="promise-check">❤️</div><div class="promise-text">I promise to <strong>see you win everything you ever dreamt of, Divu</strong> — and to never let you forget that I always believed you would.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 10: ACHIEVEMENTS -->
+<div class="slide" id="slide-10">
+  <div class="rose-bg"></div>
+  <div style="width:100%;display:flex;flex-direction:column;align-items:center;text-align:center">
+    <span class="section-tag fade-up">🏆 Achievements Unlocked</span>
+    <h2 class="section-title fade-up">Achievements <em>Unlocked</em></h2>
+    <p style="color:var(--muted);font-size:13px" class="fade-up">What we've earned together, Divu ❤️</p>
+    <div class="achievements-grid">
+      <div class="achievement-card unlocked fade-up"><div class="ach-icon">💑</div><div class="ach-name">879 Days Strong</div><div class="ach-desc">Since Nov 3, 2023 — still choosing each other, still Ashu & me.</div><div class="ach-badge">✓ UNLOCKED</div></div>
+      <div class="achievement-card unlocked fade-up"><div class="ach-icon">💍</div><div class="ach-name">He Asked Forever</div><div class="ach-desc">03 November 2023. Divyanshu proposed. The best moment in our story.</div><div class="ach-badge">✓ UNLOCKED</div></div>
+      <div class="achievement-card unlocked fade-up"><div class="ach-icon">😂</div><div class="ach-name">Smile Dealer</div><div class="ach-desc">Making Motu laugh is my speciality. Working every single day.</div><div class="ach-badge">✓ UNLOCKED</div></div>
+      <div class="achievement-card unlocked fade-up"><div class="ach-icon">🌅</div><div class="ach-name">Dream Chaser</div><div class="ach-desc">Watching Divu pursue his dream every day — most proud achievement.</div><div class="ach-badge">✓ UNLOCKED</div></div>
+      <div class="achievement-card unlocked fade-up"><div class="ach-icon">🔐</div><div class="ach-name">Survived Every Storm</div><div class="ach-desc">Hard days, distance, rough patches — and Bubu & I are still right here.</div><div class="ach-badge">✓ UNLOCKED</div></div>
+      <div class="achievement-card ach-locked fade-up"><div class="lock-icon">🔒</div><div class="ach-icon">🏡</div><div class="ach-name">Home Together</div><div class="ach-desc">A place that's ours — the dream we're building toward, Ashu.</div><div class="ach-badge">COMING SOON</div></div>
+      <div class="achievement-card ach-locked fade-up"><div class="lock-icon">🔒</div><div class="ach-icon">🌍</div><div class="ach-name">The Next Chapter</div><div class="ach-desc">Add the next dream you're building together here, Divu.</div><div class="ach-badge">COMING SOON</div></div>
+      <div class="achievement-card ach-locked fade-up"><div class="lock-icon">🔒</div><div class="ach-icon">⭐</div><div class="ach-name">Dream Achieved</div><div class="ach-desc">Watching Motu achieve the big dream — the one we talk about.</div><div class="ach-badge">UNLOCKING SOON</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 11: BIRTHDAY FINALE -->
+<div class="slide" id="slide-11">
+  <div class="grid-bg"></div>
+  <div style="display:flex;flex-direction:column;align-items:center;text-align:center;max-width:680px">
+    <div class="bday-photo-frame fade-up">
+      <img src="images/birthday.jpg" alt="Happy Birthday Divyanshu" onerror="this.parentNode.style.background='linear-gradient(135deg,#ffe0e0,#fff0f0)'">
+    </div>
+    <h1 class="birthday-wish fade-up">Happy Birthday, Divyanshu! 🎂</h1>
+    <div class="petnames-row fade-up" style="justify-content:center">
+      <span class="petname-chip">Ashu 🌙</span>
+      <span class="petname-chip">Bubu 🐻</span>
+      <span class="petname-chip">Divu ✨</span>
+      <span class="petname-chip">Motu 🍕</span>
+      <span class="petname-chip">Cutu 🥺</span>
+    </div>
+    <p style="color:var(--muted);font-size:15px;line-height:1.8;margin-top:16px;max-width:500px" class="fade-up">
+      From zero to every dream — <strong style="color:var(--text)">I am so proud of you, Ashu.</strong><br>
+      I want to see you winning. Every day. Forever.<br>
+      <strong style="color:var(--accent)">Happy Birthday, my Divu. Go be everything. 🌹</strong>
+    </p>
+    <button class="final-btn fade-up" onclick="launchConfetti()">🎊 &nbsp; Celebrate Bubu!</button>
+  </div>
+</div>
+
+<script>
+// CURSOR
+const cursor=document.getElementById('cursor'),ring=document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.transform=`translate(${mx-6}px,${my-6}px)`});
+setInterval(()=>{rx+=(mx-rx)*0.15;ry+=(my-ry)*0.15;ring.style.transform=`translate(${rx-17}px,${ry-17}px)`},16);
+
+// NAV DOTS
+function scrollToSlide(n){document.getElementById('slide-'+n).scrollIntoView({behavior:'smooth'})}
+const dots=document.querySelectorAll('.dot'),slides=document.querySelectorAll('.slide,.split-slide');
+const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){const idx=Array.from(slides).indexOf(e.target);dots.forEach((d,i)=>d.classList.toggle('active',i===idx))}})},{threshold:0.5});
+slides.forEach(s=>observer.observe(s));
+
+// SCROLL ANIMATIONS
+const animObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:0.12});
+document.querySelectorAll('.fade-up,.fade-left,.fade-right').forEach(el=>animObs.observe(el));
+
+// ROSE PETALS
+const petalEmojis=['🌹','🌸','❤️','🌺','🌷'];
+for(let i=0;i<18;i++){
+  const p=document.createElement('div');
+  p.className='petal';
+  p.textContent=petalEmojis[Math.floor(Math.random()*petalEmojis.length)];
+  p.style.cssText=`left:${Math.random()*100}%;animation-duration:${10+Math.random()*14}s;animation-delay:${Math.random()*10}s;font-size:${10+Math.random()*12}px`;
+  document.body.appendChild(p);
+}
+
+// COUNTERS
+function animCount(el,t){if(isNaN(t))return;let s=0;const dur=1800;const step=ts=>{if(!s)s=ts;const p=Math.min((ts-s)/dur,1);el.textContent=Math.floor(p*t).toLocaleString();if(p<1)requestAnimationFrame(step);else el.textContent=t.toLocaleString()};requestAnimationFrame(step)}
+const cntObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){const t=parseInt(e.target.dataset.target);if(!isNaN(t))animCount(e.target,t);cntObs.unobserve(e.target)}})},{threshold:0.5});
+document.querySelectorAll('[data-target]').forEach(el=>cntObs.observe(el));
+
+// GALLERY UPLOAD
+function triggerUpload(card){card.querySelector('.photo-upload-input').click()}
+function loadPhoto(input){
+  const card=input.closest('.gallery-card');
+  const reader=new FileReader();
+  reader.onload=e=>{
+    let img=card.querySelector('img[src^="images"]')||card.querySelector('img');
+    if(!img){img=document.createElement('img');img.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover';card.prepend(img)}
+    img.src=e.target.result;img.style.display='block';
+    const ph=card.querySelector('.gallery-placeholder');if(ph)ph.style.display='none';
+  };
+  if(input.files[0])reader.readAsDataURL(input.files[0]);
+}
+
+// CONFETTI
+function launchConfetti(){
+  const colors=['#e63946','#ff6b6b','#ffd60a','#ff8fa3','#c9a84c','#ff4d6d'];
+  for(let i=0;i<150;i++){
+    setTimeout(()=>{
+      const c=document.createElement('div');
+      c.className='confetti-piece';
+      c.style.cssText=`left:${Math.random()*100}vw;background:${colors[Math.floor(Math.random()*colors.length)]};border-radius:${Math.random()>.5?'50%':'3px'};width:${5+Math.random()*7}px;height:${5+Math.random()*7}px;animation-duration:${1.5+Math.random()*2}s`;
+      document.body.appendChild(c);
+      setTimeout(()=>c.remove(),3800);
+    },i*20);
+  }
+}
+
+// SURPRISE OVERLAY
+function openSurprise(){
+  document.getElementById('surprise-overlay').classList.add('open');
+  for(let i=0;i<15;i++){
+    setTimeout(()=>{
+      const h=document.createElement('div');
+      h.className='fly-heart';
+      h.textContent=['❤️','🌹','💕','🌸'][Math.floor(Math.random()*4)];
+      h.style.cssText=`left:${Math.random()*100}vw;bottom:0;animation-duration:${2+Math.random()*2.5}s`;
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(),5000);
+    },i*200);
+  }
+}
+function closeSurprise(){document.getElementById('surprise-overlay').classList.remove('open')}
+function launchSurpriseHearts(){
+  launchConfetti();
+  for(let i=0;i<25;i++){
+    setTimeout(()=>{
+      const h=document.createElement('div');
+      h.className='fly-heart';
+      h.textContent=['❤️','🌹','💕','🌸','🥰'][Math.floor(Math.random()*5)];
+      h.style.cssText=`left:${Math.random()*100}vw;bottom:10vh;font-size:${16+Math.random()*16}px;animation-duration:${1.5+Math.random()*2}s`;
+      document.body.appendChild(h);setTimeout(()=>h.remove(),4000);
+    },i*80);
+  }
+}
+
+// MUSIC PLAYER
+document.getElementById('music-player').addEventListener('click',()=>{
+  const bars=document.querySelectorAll('.bar');
+  bars.forEach(b=>b.style.animationPlayState=b.style.animationPlayState==='paused'?'running':'paused');
+});
+</script>
+</body>
+</html>
